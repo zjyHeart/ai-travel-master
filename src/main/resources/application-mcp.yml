@@ -1,0 +1,10 @@
+# 启用方式：--spring.profiles.active=local,mcp
+# 需先启动 travel-mcp-server（默认端口 8127）。
+spring:
+  ai:
+    mcp:
+      client:
+        sse:
+          connections:
+            travel-mcp:
+              url: http://localhost:8127

@@ -1,0 +1,20 @@
+services:
+  backend:
+    build:
+      context: .
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      SERVER_PORT: 8124
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:?请在.env.deploy中设置DEEPSEEK_API_KEY}
+    ports:
+      - "8124:8124"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./ai-travel-web
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped

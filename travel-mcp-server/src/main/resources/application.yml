@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: travel-mcp-server
+  ai:
+    mcp:
+      server:
+        name: travel-mcp-server
+        version: 0.1.0
+        type: SYNC
+        stdio: false
+server:
+  port: 8127
